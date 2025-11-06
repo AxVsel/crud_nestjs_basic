@@ -1,0 +1,75 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Gudang {
+  id: Int!
+  nama: String!
+  user: User!
+  product: Product!
+}
+
+type Product {
+  id: Int!
+  name: String!
+  price: Float!
+  user: User!
+  gudangs: [Gudang!]
+}
+
+type User {
+  id: Int!
+  name: String!
+  email: String!
+  products: [Product!]
+  gudangs: [Gudang!]
+}
+
+type Query {
+  users: [User!]!
+  userGetByProduct: [User!]!
+  user(id: Int!): User!
+  products: [Product!]!
+  getGudang: [Gudang!]!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): User!
+  updateUser(id: Int!, input: UpdateUserInput!): User!
+  updateProduct(id: Int!, input: UpdateProductInput!): Product!
+  createProducts(input: Create!): Product!
+  createProduct(input: CreateProductInput!): Product!
+  createGudang(input: CreateGudangInput!): Gudang!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+}
+
+input UpdateUserInput {
+  name: String
+  email: String
+}
+
+input UpdateProductInput {
+  name: String
+  price: Float
+}
+
+input Create {
+  name: String!
+  price: Float!
+}
+
+input CreateProductInput {
+  name: String!
+  price: Float!
+  userId: Int!
+}
+
+input CreateGudangInput {
+  nama: String!
+  userId: Int!
+  productId: Int!
+}
