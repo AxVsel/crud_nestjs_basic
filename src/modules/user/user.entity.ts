@@ -7,23 +7,21 @@ import { Gudang } from '../gudang/gudang.entity';
 @Entity()
 export class User {
   @Field(() => Int)
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ type: 'int' })
   id: number;
 
   @Field()
-  @Column()
+  @Column({ type: 'varchar', length: 255 })
   name: string;
 
   @Field()
-  @Column()
+  @Column({ type: 'varchar', length: 255 })
   email: string;
 
-  // 1 User -> Banyak Product
   @Field(() => [Product], { nullable: true })
   @OneToMany(() => Product, (product) => product.user)
   products?: Product[];
 
-  // 1 User -> Banyak Gudang
   @Field(() => [Gudang], { nullable: true })
   @OneToMany(() => Gudang, (gudang) => gudang.user)
   gudangs?: Gudang[];

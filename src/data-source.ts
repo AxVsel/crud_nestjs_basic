@@ -1,12 +1,12 @@
 import { DataSource } from 'typeorm';
 
 export default new DataSource({
-  type: 'postgres',
-  host: 'localhost',
-  port: 3119,
-  username: 'postgres',
+  type: 'mariadb',
+  host: '127.0.0.1',
+  port: 3306,
+  username: 'root',
   password: 'root',
-  database: 'nest_crud_manytomany',
+  database: 'test',
   entities: ['src/**/*.entity.ts'],
   migrations: ['src/migrations/*.ts'],
   synchronize: false,

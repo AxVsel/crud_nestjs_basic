@@ -1,10 +1,4 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  JoinColumn,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
 import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { User } from '../user/user.entity';
 import { Product } from '../product/product.entity';
@@ -13,19 +7,17 @@ import { Product } from '../product/product.entity';
 @Entity()
 export class Gudang {
   @Field(() => Int)
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ type: 'int' })
   id: number;
 
   @Field()
-  @Column()
+  @Column({ type: 'varchar', length: 255 })
   nama: string;
 
-  // Many Gudang -> One User
   @Field(() => User)
   @ManyToOne(() => User, (user) => user.gudangs)
   user: User;
 
-  // Many Gudang -> One Product
   @Field(() => Product)
   @ManyToOne(() => Product, (product) => product.gudangs)
   product: Product;

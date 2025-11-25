@@ -13,23 +13,21 @@ import { Gudang } from '../gudang/gudang.entity';
 @Entity()
 export class Product {
   @Field(() => Int)
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ type: 'int' })
   id: number;
 
   @Field()
-  @Column()
+  @Column({ type: 'varchar', length: 255 })
   name: string;
 
   @Field(() => Float)
-  @Column('decimal')
+  @Column({ type: 'decimal', precision: 10, scale: 2 })
   price: number;
 
-  // Many Products -> One User
   @Field(() => User)
   @ManyToOne(() => User, (user) => user.products)
   user: User;
 
-  // 1 Product -> Banyak Gudang
   @Field(() => [Gudang], { nullable: true })
   @OneToMany(() => Gudang, (gudang) => gudang.product)
   gudangs: Gudang[];
